@@ -1,9 +1,9 @@
 package com.fluxafinance.api.empresa;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDate;
-import java.time.temporal.*;
 
 @Entity
 @Table(name = "empresa")
@@ -12,15 +12,23 @@ public class Empresa {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank (message = "O nome da empresa é obrigatório")
+    @Column (nullable = false, length = 150)
     private String nome;
 
-    private String CNPJ;
+    @NotBlank (message = "O CNPJ da empresa é obrigatório")
+    @Column (nullable = false, length = 14, unique = true)
+    private String cnpj;
 
+    @NotBlank (message = "O endereço da empresa é obrigatório")
+    @Column (nullable = false)
     private String endereco_empresa;
 
-    private boolean ativo;
+    @Column (nullable = false)
+    private boolean ativo = true;
 
-    private LocalDate data_cadastro;
+    @Column (nullable = false, updatable = false)
+    private LocalDate data_cadastro = LocalDate.now();
 
     public Long getId() {
         return id;
@@ -29,4 +37,46 @@ public class Empresa {
     public void setId(Long id) {
         this.id = id;
     }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getCNPJ() {
+        return cnpj;
+    }
+
+    public void setCNPJ(String cnpj) {
+        this.cnpj = cnpj;
+    }
+
+    public String getEndereco_empresa() {
+        return endereco_empresa;
+    }
+
+    public void setEndereco_empresa(String endereco_empresa) {
+        this.endereco_empresa = endereco_empresa;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
+    }
+
+    public LocalDate getData_cadastro() {
+        return data_cadastro;
+    }
+
+    public void setData_cadastro(LocalDate data_cadastro) {
+        this.data_cadastro = data_cadastro;
+    }
+
+    
 }
